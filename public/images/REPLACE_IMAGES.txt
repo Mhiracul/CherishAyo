@@ -1,0 +1,5 @@
+Replace these image paths with your own photographs:
+hero.jpg, story-01.jpg, story-02.jpg, story-03.jpg,
+couple-01.jpg, couple-02.jpg, couple-hero.jpg
+
+You can add more images and update the gallery/chapter arrays in src/main.jsx.
