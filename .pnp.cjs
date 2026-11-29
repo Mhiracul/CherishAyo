@@ -29,11 +29,13 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./",\
         "packageDependencies": [\
           ["40-years-of-grace", "workspace:."],\
+          ["@supabase/supabase-js", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:2.119.2"],\
           ["@tailwindcss/vite", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:4.3.5"],\
           ["@vitejs/plugin-react", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:4.7.0"],\
           ["lucide-react", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:0.468.0"],\
           ["react", "npm:18.3.1"],\
           ["react-dom", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:18.3.1"],\
+          ["react-router-dom", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:7.18.7"],\
           ["swiper", "npm:14.5.0"],\
           ["tailwindcss", "npm:4.3.5"],\
           ["vite", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:6.4.6"]\
@@ -46,11 +48,13 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./",\
         "packageDependencies": [\
           ["40-years-of-grace", "workspace:."],\
+          ["@supabase/supabase-js", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:2.119.2"],\
           ["@tailwindcss/vite", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:4.3.5"],\
           ["@vitejs/plugin-react", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:4.7.0"],\
           ["lucide-react", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:0.468.0"],\
           ["react", "npm:18.3.1"],\
           ["react-dom", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:18.3.1"],\
+          ["react-router-dom", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:7.18.7"],\
           ["swiper", "npm:14.5.0"],\
           ["tailwindcss", "npm:4.3.5"],\
           ["vite", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:6.4.6"]\
@@ -914,6 +918,94 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["@supabase/auth-js", [\
+      ["npm:2.119.2", {\
+        "packageLocation": "../../.yarn/berry/cache/@supabase-auth-js-npm-2.119.2-155759cde8-10c0.zip/node_modules/@supabase/auth-js/",\
+        "packageDependencies": [\
+          ["@supabase/auth-js", "npm:2.119.2"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@supabase/functions-js", [\
+      ["npm:2.119.2", {\
+        "packageLocation": "../../.yarn/berry/cache/@supabase-functions-js-npm-2.119.2-ded39cb604-10c0.zip/node_modules/@supabase/functions-js/",\
+        "packageDependencies": [\
+          ["@supabase/functions-js", "npm:2.119.2"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@supabase/phoenix", [\
+      ["npm:0.4.5", {\
+        "packageLocation": "../../.yarn/berry/cache/@supabase-phoenix-npm-0.4.5-b8718375e3-10c0.zip/node_modules/@supabase/phoenix/",\
+        "packageDependencies": [\
+          ["@supabase/phoenix", "npm:0.4.5"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@supabase/postgrest-js", [\
+      ["npm:2.119.2", {\
+        "packageLocation": "../../.yarn/berry/cache/@supabase-postgrest-js-npm-2.119.2-41476f36a6-10c0.zip/node_modules/@supabase/postgrest-js/",\
+        "packageDependencies": [\
+          ["@supabase/postgrest-js", "npm:2.119.2"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@supabase/realtime-js", [\
+      ["npm:2.119.2", {\
+        "packageLocation": "../../.yarn/berry/cache/@supabase-realtime-js-npm-2.119.2-1bb5adf949-10c0.zip/node_modules/@supabase/realtime-js/",\
+        "packageDependencies": [\
+          ["@supabase/phoenix", "npm:0.4.5"],\
+          ["@supabase/realtime-js", "npm:2.119.2"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@supabase/storage-js", [\
+      ["npm:2.119.2", {\
+        "packageLocation": "../../.yarn/berry/cache/@supabase-storage-js-npm-2.119.2-c8b9b00102-10c0.zip/node_modules/@supabase/storage-js/",\
+        "packageDependencies": [\
+          ["@supabase/storage-js", "npm:2.119.2"],\
+          ["iceberg-js", "npm:0.8.1"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@supabase/supabase-js", [\
+      ["npm:2.119.2", {\
+        "packageLocation": "../../.yarn/berry/cache/@supabase-supabase-js-npm-2.119.2-14aec6856e-10c0.zip/node_modules/@supabase/supabase-js/",\
+        "packageDependencies": [\
+          ["@supabase/supabase-js", "npm:2.119.2"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:2.119.2", {\
+        "packageLocation": "./.yarn/__virtual__/@supabase-supabase-js-virtual-2dab1517fc/3/.yarn/berry/cache/@supabase-supabase-js-npm-2.119.2-14aec6856e-10c0.zip/node_modules/@supabase/supabase-js/",\
+        "packageDependencies": [\
+          ["@opentelemetry/api", null],\
+          ["@supabase/auth-js", "npm:2.119.2"],\
+          ["@supabase/functions-js", "npm:2.119.2"],\
+          ["@supabase/postgrest-js", "npm:2.119.2"],\
+          ["@supabase/realtime-js", "npm:2.119.2"],\
+          ["@supabase/storage-js", "npm:2.119.2"],\
+          ["@supabase/supabase-js", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:2.119.2"],\
+          ["@types/opentelemetry__api", null]\
+        ],\
+        "packagePeers": [\
+          "@opentelemetry/api",\
+          "@types/opentelemetry__api"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["@tailwindcss/node", [\
       ["npm:4.3.5", {\
         "packageLocation": "../../.yarn/berry/cache/@tailwindcss-node-npm-4.3.5-5e8854cc51-10c0.zip/node_modules/@tailwindcss/node/",\
@@ -1241,6 +1333,15 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["cookie", [\
+      ["npm:1.1.1", {\
+        "packageLocation": "../../.yarn/berry/cache/cookie-npm-1.1.1-881103ddeb-10c0.zip/node_modules/cookie/",\
+        "packageDependencies": [\
+          ["cookie", "npm:1.1.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["debug", [\
       ["npm:4.4.3", {\
         "packageLocation": "../../.yarn/berry/cache/debug-npm-4.4.3-0105c6123a-10c0.zip/node_modules/debug/",\
@@ -1401,6 +1502,15 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../../.yarn/berry/cache/graceful-fs-npm-4.2.12-b83a8a0530-10c0.zip/node_modules/graceful-fs/",\
         "packageDependencies": [\
           ["graceful-fs", "npm:4.2.12"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["iceberg-js", [\
+      ["npm:0.8.1", {\
+        "packageLocation": "../../.yarn/berry/cache/iceberg-js-npm-0.8.1-8eb1cb03e9-10c0.zip/node_modules/iceberg-js/",\
+        "packageDependencies": [\
+          ["iceberg-js", "npm:0.8.1"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -1779,6 +1889,61 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["react-router", [\
+      ["npm:7.18.7", {\
+        "packageLocation": "../../.yarn/berry/cache/react-router-npm-7.18.7-cd569cf5d9-10c0.zip/node_modules/react-router/",\
+        "packageDependencies": [\
+          ["react-router", "npm:7.18.7"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:90a47d943b6a391ea023bd876be89ca91164feb37ca9c34316e2d28f6b2bb8260d2cb64129d8d54ffa40995129da763990432aa4c0af3cbb1d30eef5248b8c58#npm:7.18.7", {\
+        "packageLocation": "./.yarn/__virtual__/react-router-virtual-e3f9979611/3/.yarn/berry/cache/react-router-npm-7.18.7-cd569cf5d9-10c0.zip/node_modules/react-router/",\
+        "packageDependencies": [\
+          ["@types/react", null],\
+          ["@types/react-dom", null],\
+          ["cookie", "npm:1.1.1"],\
+          ["react", "npm:18.3.1"],\
+          ["react-dom", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:18.3.1"],\
+          ["react-router", "virtual:90a47d943b6a391ea023bd876be89ca91164feb37ca9c34316e2d28f6b2bb8260d2cb64129d8d54ffa40995129da763990432aa4c0af3cbb1d30eef5248b8c58#npm:7.18.7"],\
+          ["set-cookie-parser", "npm:2.7.3"]\
+        ],\
+        "packagePeers": [\
+          "@types/react-dom",\
+          "@types/react",\
+          "react-dom",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["react-router-dom", [\
+      ["npm:7.18.7", {\
+        "packageLocation": "../../.yarn/berry/cache/react-router-dom-npm-7.18.7-3ffc01a6d5-10c0.zip/node_modules/react-router-dom/",\
+        "packageDependencies": [\
+          ["react-router-dom", "npm:7.18.7"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:7.18.7", {\
+        "packageLocation": "./.yarn/__virtual__/react-router-dom-virtual-90a47d943b/3/.yarn/berry/cache/react-router-dom-npm-7.18.7-3ffc01a6d5-10c0.zip/node_modules/react-router-dom/",\
+        "packageDependencies": [\
+          ["@types/react", null],\
+          ["@types/react-dom", null],\
+          ["react", "npm:18.3.1"],\
+          ["react-dom", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:18.3.1"],\
+          ["react-router", "virtual:90a47d943b6a391ea023bd876be89ca91164feb37ca9c34316e2d28f6b2bb8260d2cb64129d8d54ffa40995129da763990432aa4c0af3cbb1d30eef5248b8c58#npm:7.18.7"],\
+          ["react-router-dom", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:7.18.7"]\
+        ],\
+        "packagePeers": [\
+          "@types/react-dom",\
+          "@types/react",\
+          "react-dom",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["rollup", [\
       ["npm:4.68.8", {\
         "packageLocation": "../../.yarn/berry/cache/rollup-npm-4.68.8-6a991d0a58-10c0.zip/node_modules/rollup/",\
@@ -1838,6 +2003,15 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../../.yarn/berry/cache/semver-npm-7.8.6-233581c96f-10c0.zip/node_modules/semver/",\
         "packageDependencies": [\
           ["semver", "npm:7.8.6"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["set-cookie-parser", [\
+      ["npm:2.7.3", {\
+        "packageLocation": "../../.yarn/berry/cache/set-cookie-parser-npm-2.7.3-81c52d81bc-10c0.zip/node_modules/set-cookie-parser/",\
+        "packageDependencies": [\
+          ["set-cookie-parser", "npm:2.7.3"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -1904,6 +2078,13 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["tslib", [\
+      ["npm:2.8.1", {\
+        "packageLocation": "../../.yarn/berry/cache/tslib-npm-2.8.1-66590b21b8-10c0.zip/node_modules/tslib/",\
+        "packageDependencies": [\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
       ["npm:2.9.1", {\
         "packageLocation": "../../.yarn/berry/cache/tslib-npm-2.9.1-1db60cfff0-10c0.zip/node_modules/tslib/",\
         "packageDependencies": [\

@@ -1,10 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Routes, Route } from "react-router-dom";
+
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import MusicPlayer from "./components/layout/MusicPlayer";
 import WelcomeScreen from "./components/WelcomeScreen";
 import Modal from "./components/ui/Modal";
 import Toast from "./components/ui/Toast";
+
 import Hero from "./components/sections/Hero";
 import Intro from "./components/sections/Intro";
 import StorySection from "./components/sections/StorySection";
@@ -17,9 +20,12 @@ import Celebration from "./components/sections/Celebration";
 import Participate from "./components/sections/Participate";
 import Voices from "./components/sections/Voices";
 
+import AdminApp from "./admin/AdminApp";
+
 function getCountdown() {
   const target = new Date("2026-12-03T17:00:00+01:00").getTime();
   const distance = Math.max(0, target - Date.now());
+
   return {
     days: Math.floor(distance / 86400000),
     hours: Math.floor((distance % 86400000) / 3600000),
@@ -28,7 +34,7 @@ function getCountdown() {
   };
 }
 
-export default function App() {
+function PublicWebsite() {
   const [entered, setEntered] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
@@ -43,13 +49,16 @@ export default function App() {
   const [giftMessage, setGiftMessage] = useState("");
   const [toast, setToast] = useState("");
   const [timeLeft, setTimeLeft] = useState(getCountdown);
+
   const audioRef = useRef(null);
 
   useEffect(() => {
     if (!toast) return;
+
     const timer = setTimeout(() => setToast(""), 3500);
     return () => clearTimeout(timer);
   }, [toast]);
+
   useEffect(() => {
     const timer = setInterval(() => setTimeLeft(getCountdown()), 1000);
     return () => clearInterval(timer);
@@ -59,12 +68,15 @@ export default function App() {
     setMenuOpen(false);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
+
   const submitDemo = (label) =>
     setToast(
       `${label} form is ready for backend connection. No information has been sent yet.`,
     );
+
   const toggleMusic = async () => {
     if (!audioRef.current) return;
+
     try {
       if (musicOn) {
         audioRef.current.pause();
@@ -80,8 +92,10 @@ export default function App() {
       );
     }
   };
+
   const enterExperience = () => {
     setEntered(true);
+
     setTimeout(() => {
       if (audioRef.current) {
         audioRef.current.volume = muted ? 0 : 0.35;
@@ -92,10 +106,14 @@ export default function App() {
       }
     }, 300);
   };
+
   const toggleMute = () => {
     const next = !muted;
     setMuted(next);
-    if (audioRef.current) audioRef.current.volume = next ? 0 : 0.35;
+
+    if (audioRef.current) {
+      audioRef.current.volume = next ? 0 : 0.35;
+    }
   };
 
   return (
@@ -107,13 +125,16 @@ export default function App() {
         toggleMusic={toggleMusic}
         toggleMute={toggleMute}
       />
+
       {!entered && <WelcomeScreen onEnter={enterExperience} />}
+
       <Navbar
         menuOpen={menuOpen}
         setMenuOpen={setMenuOpen}
         scrollTo={scrollTo}
         openRSVP={() => setActiveModal("rsvp")}
       />
+
       <main>
         <Hero scrollTo={scrollTo} />
         <Intro />
@@ -122,7 +143,9 @@ export default function App() {
         <Celebration timeLeft={timeLeft} setActiveModal={setActiveModal} />
         <Participate setActiveModal={setActiveModal} scrollTo={scrollTo} />
         <Voices setActiveModal={setActiveModal} />
+
         <Wishes wish={wish} setWish={setWish} submitDemo={submitDemo} />
+
         <GiftSection
           giftAmount={giftAmount}
           setGiftAmount={setGiftAmount}
@@ -134,10 +157,13 @@ export default function App() {
           setGiftMessage={setGiftMessage}
           submitDemo={submitDemo}
         />
+
         <PrayerSection setActiveModal={setActiveModal} />
         <RSVPSection setActiveModal={setActiveModal} />
       </main>
+
       <Footer />
+
       {activeModal && (
         <Modal
           type={activeModal}
@@ -149,7 +175,17 @@ export default function App() {
           setPrayer={setPrayer}
         />
       )}
+
       <Toast message={toast} onClose={() => setToast("")} />
     </>
+  );
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<PublicWebsite />} />
+      <Route path="/admin/*" element={<AdminApp />} />
+    </Routes>
   );
 }
