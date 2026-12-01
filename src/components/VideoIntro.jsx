@@ -7,7 +7,7 @@ export default function VideoIntro({ onFinish }) {
         playsInline
         onEnded={onFinish}
         onError={onFinish}
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover md:object-contain"
       >
         <source src="/card-opening-only.mp4" type="video/mp4" />
       </video>
