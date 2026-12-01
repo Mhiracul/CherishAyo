@@ -57,7 +57,7 @@ export default function Hero({ scrollTo }) {
         </div>
 
         <p className="hero-rise hero-delay-2 font-display text-7xl leading-none text-champagne md:text-8xl">
-          40<sup className="text-2xl">th</sup>
+          40<sup className="text-2xl"></sup>
         </p>
 
         <h1 className="hero-rise hero-delay-3 mt-4 font-display text-5xl font-medium leading-tight md:text-8xl">
