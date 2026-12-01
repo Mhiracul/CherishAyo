@@ -7,7 +7,9 @@ import {
   Square,
   Play,
   RotateCcw,
+  Download,
 } from "lucide-react";
+import { toPng } from "html-to-image";
 import { supabase } from "../../lib/supabase";
 
 export default function Modal({
@@ -26,6 +28,7 @@ export default function Modal({
   };
 
   // Voice recording state
+  const invitationRef = useRef(null);
   const [voiceName, setVoiceName] = useState("");
   const [voiceMessage, setVoiceMessage] = useState("");
   const [recording, setRecording] = useState(false);
@@ -255,6 +258,30 @@ export default function Modal({
     }
   };
 
+  const downloadInvitation = async () => {
+    if (!invitationRef.current) return;
+
+    try {
+      setRsvpError("");
+
+      const dataUrl = await toPng(invitationRef.current, {
+        cacheBust: true,
+        pixelRatio: 3,
+        backgroundColor: "#4d0d18",
+      });
+
+      const link = document.createElement("a");
+      const safeName = rsvp.name.trim().replace(/[^a-z0-9]+/gi, "-");
+
+      link.download = `40-Years-of-Grace-${safeName}.png`;
+      link.href = dataUrl;
+      link.click();
+    } catch (error) {
+      console.error("Invitation download failed:", error);
+      setRsvpError("Unable to download your invitation. Please try again.");
+    }
+  };
+
   const submitPrayer = async (event) => {
     event.preventDefault();
 
@@ -301,22 +328,119 @@ export default function Modal({
         {type === "rsvp" &&
           (rsvpSuccess ? (
             <div className="text-center">
-              <div className="record-placeholder">
-                <span className="text-3xl text-[#b99a55]">✓</span>
+              {rsvp.response === "yes" ? (
+                <>
+                  {/* Personalised invitation card */}
+                  <div
+                    ref={invitationRef}
+                    className="mx-auto my-6 w-full max-w-105 bg-wine-dark p-3 text-[#f8f0df]"
+                    style={{ fontFamily: "DM Sans, sans-serif" }}
+                  >
+                    <div className="border border-[#c5a568] p-6 sm:p-8">
+                      <div className="border border-[#c5a568]/40 px-4 py-8 sm:px-6">
+                        <p className="text-[9px] font-semibold uppercase tracking-[0.3em] text-[#dfc58e]">
+                          The Logic Church, Abuja
+                        </p>
 
-                <b>Thank you for responding!</b>
+                        <div className="my-5 text-xl text-[#dfc58e]">✦</div>
 
-                <span>
-                  Your RSVP has been received successfully. We look forward to
-                  celebrating this remarkable milestone with you.
-                </span>
-              </div>
+                        <h3
+                          className="text-4xl leading-tight sm:text-5xl"
+                          style={{ fontFamily: "Agrave Pro, serif" }}
+                        >
+                          40 Years
+                          <br />
+                          <span className="italic text-[#dfc58e]">
+                            of Grace
+                          </span>
+                        </h3>
 
-              <button
-                type="button"
-                className="button button-primary"
-                onClick={onClose}
-              >
+                        <p className="mt-4 text-[9px] uppercase tracking-[0.2em] text-[#f8f0df]/75">
+                          A celebration of life, love & legacy
+                        </p>
+
+                        <div className="mx-auto my-7 h-px w-16 bg-[#c5a568]" />
+
+                        <p className="text-[9px] uppercase tracking-[0.25em] text-[#dfc58e]">
+                          This invitation is reserved for
+                        </p>
+
+                        <h4
+                          className="mt-3 wrap-break-word text-2xl sm:text-3xl"
+                          style={{ fontFamily: "Agrave Pro, serif" }}
+                        >
+                          {rsvp.name.trim()}
+                        </h4>
+
+                        <p className="mt-5 text-sm text-[#f8f0df]/80">
+                          In honour of
+                        </p>
+
+                        <h5
+                          className="mt-1 text-xl"
+                          style={{ fontFamily: "Agrave Pro, serif" }}
+                        >
+                          Reverend Cherish Ayo
+                        </h5>
+
+                        <div className="mx-auto my-7 h-px w-16 bg-[#c5a568]" />
+
+                        <p className="text-sm font-semibold text-[#dfc58e]">
+                          Thursday, 3rd December 2026
+                        </p>
+
+                        <p className="mt-2 text-sm">5:00 PM</p>
+
+                        <p className="mt-3 text-xs leading-6 text-[#f8f0df]/75">
+                          The Meeting Point
+                          <br />
+                          Gudu, Abuja
+                        </p>
+
+                        <p className="mt-8 text-[8px] uppercase tracking-[0.25em] text-[#dfc58e]">
+                          One invitation · One guest
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <b className="block">Your invitation is ready!</b>
+
+                  <p className="my-3 text-sm">
+                    Thank you for confirming your attendance. Download your
+                    personalised invitation and keep it with you for the
+                    celebration.
+                  </p>
+
+                  {rsvpError && (
+                    <p role="alert" className="mb-3 text-sm text-red-500">
+                      {rsvpError}
+                    </p>
+                  )}
+
+                  <button
+                    type="button"
+                    className="button button-primary"
+                    onClick={downloadInvitation}
+                  >
+                    <Download size={16} />
+                    Download Invitation
+                  </button>
+                </>
+              ) : (
+                <div className="record-placeholder">
+                  <span className="text-3xl text-[#b99a55]">✓</span>
+
+                  <b>Thank you for responding!</b>
+
+                  <span>
+                    Your response has been received successfully. We appreciate
+                    you letting us know.
+                  </span>
+                </div>
+              )}
+
+              <button type="button" className="button mt-3" onClick={onClose}>
                 Close
               </button>
             </div>

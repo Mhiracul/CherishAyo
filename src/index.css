@@ -1,8 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@100..700&family=DM+Sans:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cormorant Garamond", serif;
+  --font-display: "Agrave Pro", cursive;
   --font-sans: "DM Sans", sans-serif;
   --color-wine: #701321;
   --color-wine-dark: #4d0d18;
@@ -34,5 +34,84 @@
   a {
     color: inherit;
     text-decoration: none;
+  }
+}
+
+@keyframes heroFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroLine {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.hero-fade {
+  opacity: 0;
+  animation: heroFade 1s ease forwards;
+}
+
+.hero-rise {
+  opacity: 0;
+  animation: heroRise 1s ease forwards;
+}
+
+.hero-line {
+  transform: scaleX(0);
+  animation: heroLine 1s ease forwards;
+  animation-delay: 1.4s;
+}
+
+.hero-delay-1 {
+  animation-delay: 0.2s;
+}
+.hero-delay-2 {
+  animation-delay: 0.5s;
+}
+.hero-delay-3 {
+  animation-delay: 0.8s;
+}
+.hero-delay-4 {
+  animation-delay: 1.2s;
+}
+.hero-delay-5 {
+  animation-delay: 1.6s;
+}
+.hero-delay-6 {
+  animation-delay: 2s;
+}
+.hero-delay-7 {
+  animation-delay: 2.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade,
+  .hero-rise,
+  .hero-line {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }

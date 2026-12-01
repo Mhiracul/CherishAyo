@@ -16,9 +16,7 @@ export default function MusicPlayer({
         >
           {musicOn ? <Pause size={17} /> : <Play size={17} />}
         </button>
-        <span>
-          {musicOn ? "Worship music playing" : "Play celebration music"}
-        </span>
+        <span>{musicOn ? "playing" : "Play"}</span>
         <button onClick={toggleMute} aria-label={muted ? "Unmute" : "Mute"}>
           {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
         </button>

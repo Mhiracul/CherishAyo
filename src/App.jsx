@@ -4,7 +4,6 @@ import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import MusicPlayer from "./components/layout/MusicPlayer";
-import WelcomeScreen from "./components/WelcomeScreen";
 import Modal from "./components/ui/Modal";
 import Toast from "./components/ui/Toast";
 
@@ -19,8 +18,10 @@ import RSVPSection from "./components/sections/RSVPSection";
 import Celebration from "./components/sections/Celebration";
 import Participate from "./components/sections/Participate";
 import Voices from "./components/sections/Voices";
-
+import VideoIntro from "./components/VideoIntro";
 import AdminApp from "./admin/AdminApp";
+import WelcomeScreen from "./components/WelcomeScreen";
+import VideoSection from "./components/sections/VideoSection";
 
 function getCountdown() {
   const target = new Date("2026-12-03T17:00:00+01:00").getTime();
@@ -49,7 +50,7 @@ function PublicWebsite() {
   const [giftMessage, setGiftMessage] = useState("");
   const [toast, setToast] = useState("");
   const [timeLeft, setTimeLeft] = useState(getCountdown);
-
+  const [screen, setScreen] = useState("video");
   const audioRef = useRef(null);
 
   useEffect(() => {
@@ -94,7 +95,7 @@ function PublicWebsite() {
   };
 
   const enterExperience = () => {
-    setEntered(true);
+    setScreen("homepage");
 
     setTimeout(() => {
       if (audioRef.current) {
@@ -118,65 +119,74 @@ function PublicWebsite() {
 
   return (
     <>
-      <MusicPlayer
-        audioRef={audioRef}
-        musicOn={musicOn}
-        muted={muted}
-        toggleMusic={toggleMusic}
-        toggleMute={toggleMute}
-      />
-
-      {!entered && <WelcomeScreen onEnter={enterExperience} />}
-
-      <Navbar
-        menuOpen={menuOpen}
-        setMenuOpen={setMenuOpen}
-        scrollTo={scrollTo}
-        openRSVP={() => setActiveModal("rsvp")}
-      />
-
-      <main>
-        <Hero scrollTo={scrollTo} />
-        <Intro />
-        <StorySection />
-        <LoveStory />
-        <Celebration timeLeft={timeLeft} setActiveModal={setActiveModal} />
-        <Participate setActiveModal={setActiveModal} scrollTo={scrollTo} />
-        <Voices setActiveModal={setActiveModal} />
-
-        <Wishes wish={wish} setWish={setWish} submitDemo={submitDemo} />
-
-        <GiftSection
-          giftAmount={giftAmount}
-          setGiftAmount={setGiftAmount}
-          customGift={customGift}
-          setCustomGift={setCustomGift}
-          giftName={giftName}
-          setGiftName={setGiftName}
-          giftMessage={giftMessage}
-          setGiftMessage={setGiftMessage}
-          submitDemo={submitDemo}
-        />
-
-        <PrayerSection setActiveModal={setActiveModal} />
-        <RSVPSection setActiveModal={setActiveModal} />
-      </main>
-
-      <Footer />
-
-      {activeModal && (
-        <Modal
-          type={activeModal}
-          onClose={() => setActiveModal("")}
-          onSubmit={submitDemo}
-          rsvp={rsvp}
-          setRsvp={setRsvp}
-          prayer={prayer}
-          setPrayer={setPrayer}
-        />
+      {screen === "video" && (
+        <VideoIntro onFinish={() => setScreen("welcome")} />
       )}
 
-      <Toast message={toast} onClose={() => setToast("")} />
+      {screen === "welcome" && <WelcomeScreen onEnter={enterExperience} />}
+
+      {screen === "homepage" && (
+        <>
+          <MusicPlayer
+            audioRef={audioRef}
+            musicOn={musicOn}
+            muted={muted}
+            toggleMusic={toggleMusic}
+            toggleMute={toggleMute}
+          />
+
+          <Navbar
+            menuOpen={menuOpen}
+            setMenuOpen={setMenuOpen}
+            scrollTo={scrollTo}
+            openRSVP={() => setActiveModal("rsvp")}
+          />
+
+          <main>
+            <Hero scrollTo={scrollTo} />
+            <Intro />
+            <VideoSection />
+            <StorySection />
+            <LoveStory />
+            <Celebration timeLeft={timeLeft} setActiveModal={setActiveModal} />
+            <Participate setActiveModal={setActiveModal} scrollTo={scrollTo} />
+            <Voices setActiveModal={setActiveModal} />
+
+            <Wishes wish={wish} setWish={setWish} submitDemo={submitDemo} />
+
+            <GiftSection
+              giftAmount={giftAmount}
+              setGiftAmount={setGiftAmount}
+              customGift={customGift}
+              setCustomGift={setCustomGift}
+              giftName={giftName}
+              setGiftName={setGiftName}
+              giftMessage={giftMessage}
+              setGiftMessage={setGiftMessage}
+              submitDemo={submitDemo}
+            />
+
+            <PrayerSection setActiveModal={setActiveModal} />
+            <RSVPSection setActiveModal={setActiveModal} />
+          </main>
+
+          <Footer />
+
+          {activeModal && (
+            <Modal
+              type={activeModal}
+              onClose={() => setActiveModal("")}
+              onSubmit={submitDemo}
+              rsvp={rsvp}
+              setRsvp={setRsvp}
+              prayer={prayer}
+              setPrayer={setPrayer}
+            />
+          )}
+
+          <Toast message={toast} onClose={() => setToast("")} />
+        </>
+      )}
     </>
   );
 }

@@ -32,6 +32,7 @@ const RAW_RUNTIME_STATE =
           ["@supabase/supabase-js", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:2.119.2"],\
           ["@tailwindcss/vite", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:4.3.5"],\
           ["@vitejs/plugin-react", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:4.7.0"],\
+          ["html-to-image", "npm:1.11.13"],\
           ["lucide-react", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:0.468.0"],\
           ["react", "npm:18.3.1"],\
           ["react-dom", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:18.3.1"],\
@@ -51,6 +52,7 @@ const RAW_RUNTIME_STATE =
           ["@supabase/supabase-js", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:2.119.2"],\
           ["@tailwindcss/vite", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:4.3.5"],\
           ["@vitejs/plugin-react", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:4.7.0"],\
+          ["html-to-image", "npm:1.11.13"],\
           ["lucide-react", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:0.468.0"],\
           ["react", "npm:18.3.1"],\
           ["react-dom", "virtual:114936d8eec2beb489ef098f18479effca7b78f931cacfab01b3992881db5bedd7dff78757a1a8be7596d1a01899eee349ee63a643d72b9bd8c4221b439a1ff7#npm:18.3.1"],\
@@ -1502,6 +1504,15 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../../.yarn/berry/cache/graceful-fs-npm-4.2.12-b83a8a0530-10c0.zip/node_modules/graceful-fs/",\
         "packageDependencies": [\
           ["graceful-fs", "npm:4.2.12"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["html-to-image", [\
+      ["npm:1.11.13", {\
+        "packageLocation": "../../.yarn/berry/cache/html-to-image-npm-1.11.13-86e990604f-10c0.zip/node_modules/html-to-image/",\
+        "packageDependencies": [\
+          ["html-to-image", "npm:1.11.13"]\
         ],\
         "linkType": "HARD"\
       }]\

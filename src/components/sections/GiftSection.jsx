@@ -12,7 +12,7 @@ export default function GiftSection({
   giftMessage,
   setGiftMessage,
 }) {
-  const amounts = ["10000", "25000", "50000", "100000", "250000", "500000"];
+  const amounts = ["50000", "100000", "250000", "500000", "1000000", "2000000"];
 
   const [receiptFile, setReceiptFile] = useState(null);
   const [submitting, setSubmitting] = useState(false);
