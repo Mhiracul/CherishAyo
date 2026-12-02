@@ -2,30 +2,44 @@ import { useEffect, useState } from "react";
 import { HeartHandshake } from "lucide-react";
 import { supabase } from "../../lib/supabase";
 
+const PAGE_SIZE = 2;
+
 export default function PrayerSection({ setActiveModal }) {
   const [approvedPrayers, setApprovedPrayers] = useState([]);
   const [loadingPrayers, setLoadingPrayers] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [hasNextPage, setHasNextPage] = useState(false);
 
   useEffect(() => {
     const fetchApprovedPrayers = async () => {
+      setLoadingPrayers(true);
+
+      const from = (currentPage - 1) * PAGE_SIZE;
+      const to = from + PAGE_SIZE;
+
       const { data, error } = await supabase
         .from("prayers")
         .select("id, full_name, prayer, created_at")
         .eq("status", "approved")
         .order("created_at", { ascending: false })
-        .limit(12);
+        .range(from, to);
 
       if (error) {
         console.error("Could not load approved prayers:", error);
+        setApprovedPrayers([]);
+        setHasNextPage(false);
       } else {
-        setApprovedPrayers(data || []);
+        const prayers = data || [];
+
+        setApprovedPrayers(prayers.slice(0, PAGE_SIZE));
+        setHasNextPage(prayers.length > PAGE_SIZE);
       }
 
       setLoadingPrayers(false);
     };
 
     fetchApprovedPrayers();
-  }, []);
+  }, [currentPage]);
 
   return (
     <section className="bg-[#eee6da] px-[max(7vw,24px)] py-27.5 text-center max-[760px]:py-19.5">
@@ -53,24 +67,46 @@ export default function PrayerSection({ setActiveModal }) {
       {loadingPrayers ? (
         <p className="mt-12 text-sm text-[#776e61]">Loading prayers...</p>
       ) : approvedPrayers.length > 0 ? (
-        <div className="mx-auto mt-16 grid max-w-5xl gap-5 text-left sm:grid-cols-2 lg:grid-cols-3">
-          {approvedPrayers.map((item) => (
-            <article
-              key={item.id}
-              className="border border-[#d2c19c] bg-[#f7f2e9] p-7"
+        <>
+          <div className="mx-auto mt-16 grid max-w-5xl gap-5 text-left sm:grid-cols-1 lg:grid-cols-2">
+            {approvedPrayers.map((item) => (
+              <article
+                key={item.id}
+                className="border border-[#d2c19c] bg-[#f7f2e9] p-7"
+              >
+                <span className="font-display text-3xl text-[#b99a55]">“</span>
+
+                <p className="mt-2 text-sm leading-[1.9] text-[#776e61]">
+                  {item.prayer}
+                </p>
+
+                <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.15em] text-wine">
+                  {item.full_name || "A Well-Wisher"}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-10 flex items-center justify-center gap-5">
+            <button
+              onClick={() => setCurrentPage((page) => page - 1)}
+              disabled={currentPage === 1}
+              className="border border-[#b99a55] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.12em] text-wine transition hover:bg-wine hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <span className="font-display text-3xl text-[#b99a55]">“</span>
+              Previous
+            </button>
 
-              <p className="mt-2 text-sm leading-[1.9] text-[#776e61]">
-                {item.prayer}
-              </p>
+            <span className="text-xs text-[#776e61]">Page {currentPage}</span>
 
-              <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.15em] text-wine">
-                {item.full_name || "A Well-Wisher"}
-              </p>
-            </article>
-          ))}
-        </div>
+            <button
+              onClick={() => setCurrentPage((page) => page + 1)}
+              disabled={!hasNextPage}
+              className="border border-[#b99a55] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.12em] text-wine transition hover:bg-wine hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Next
+            </button>
+          </div>
+        </>
       ) : (
         <p className="mt-12 text-sm text-[#776e61]">
           Your prayers and blessings will appear here.

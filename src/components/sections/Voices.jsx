@@ -1,6 +1,76 @@
+import { useEffect, useState } from "react";
 import { Mic, Headphones } from "lucide-react";
+import { supabase } from "../../lib/supabase";
+
+const PAGE_SIZE = 2;
 
 export default function Voices({ setActiveModal }) {
+  const [voices, setVoices] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [hasNextPage, setHasNextPage] = useState(false);
+
+  useEffect(() => {
+    const fetchVoices = async () => {
+      setLoading(true);
+      setError("");
+
+      const from = (currentPage - 1) * PAGE_SIZE;
+      const to = from + PAGE_SIZE;
+
+      try {
+        const { data, error: fetchError } = await supabase
+          .from("voice_messages")
+          .select("id, full_name, message, audio_path, created_at")
+          .eq("status", "approved")
+          .order("created_at", { ascending: false })
+          .range(from, to);
+
+        if (fetchError) throw fetchError;
+
+        const recordings = data || [];
+
+        setHasNextPage(recordings.length > PAGE_SIZE);
+
+        const visibleRecordings = recordings.slice(0, PAGE_SIZE);
+
+        // Generate temporary playback URLs for each recording.
+        const voicesWithUrls = await Promise.all(
+          visibleRecordings.map(async (voice) => {
+            const { data: urlData, error: urlError } = await supabase.storage
+              .from("voice-recordings")
+              .createSignedUrl(voice.audio_path, 60 * 60);
+
+            if (urlError) {
+              console.error(
+                `Could not create audio URL for ${voice.id}:`,
+                urlError,
+              );
+              return { ...voice, audioUrl: "" };
+            }
+
+            return {
+              ...voice,
+              audioUrl: urlData.signedUrl,
+            };
+          }),
+        );
+
+        setVoices(voicesWithUrls);
+      } catch (err) {
+        console.error("Could not load approved voice notes:", err);
+        setError("Unable to load voice notes. Please try again later.");
+        setVoices([]);
+        setHasNextPage(false);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchVoices();
+  }, [currentPage]);
+
   return (
     <section
       id="voices"
@@ -34,24 +104,85 @@ export default function Voices({ setActiveModal }) {
         </button>
       </div>
 
-      <div className="border border-[#b99a5570] px-6.25 py-13.75 text-center">
-        <div className="mx-auto mb-8.75 grid h-25 w-25 place-items-center rounded-full border border-[#b99a55] text-[#dfc58e]">
-          <Headphones size={42} />
+      <div className="border border-[#b99a5570] px-6.25 py-10 text-center">
+        <div className="mx-auto mb-7 grid h-20 w-20 place-items-center rounded-full border border-[#b99a55] text-[#dfc58e]">
+          <Headphones size={36} />
         </div>
 
-        <div className="flex h-21.25 items-center justify-center gap-1">
-          {Array.from({ length: 34 }, (_, i) => (
-            <i
-              key={i}
-              className="w-0.75 rounded-[5px] bg-[#d3b46f] opacity-[0.85]"
-              style={{
-                height: `${18 + ((i * 17) % 58)}px`,
-              }}
-            />
-          ))}
-        </div>
+        <span className="mb-6 block text-[9px] font-bold tracking-[0.2em] text-[#d9c69c]">
+          LISTEN TO THEIR VOICES
+        </span>
 
-        <span className="mt-7 block text-[8px] tracking-[0.2em] text-[#d9c69c]">
+        {loading ? (
+          <p className="py-8 text-sm text-[#dfd0c4]">Loading voice notes...</p>
+        ) : error ? (
+          <p role="alert" className="py-8 text-sm text-[#dfd0c4]">
+            {error}
+          </p>
+        ) : voices.length > 0 ? (
+          <>
+            <div className="space-y-5 text-left">
+              {voices.map((voice) => (
+                <article
+                  key={voice.id}
+                  className="border border-[#b99a5570] bg-white/5 p-5"
+                >
+                  <p className="text-sm font-semibold text-[#dfc58e]">
+                    {voice.full_name || "A Well-Wisher"}
+                  </p>
+
+                  {voice.message && (
+                    <p className="mt-2 text-xs leading-[1.8] text-[#dfd0c4]">
+                      {voice.message}
+                    </p>
+                  )}
+
+                  {voice.audioUrl ? (
+                    <audio
+                      controls
+                      preload="none"
+                      src={voice.audioUrl}
+                      className="mt-4 w-full"
+                    >
+                      Your browser does not support audio playback.
+                    </audio>
+                  ) : (
+                    <p className="mt-3 text-xs text-[#dfd0c4]">
+                      This recording is temporarily unavailable.
+                    </p>
+                  )}
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-8 flex items-center justify-center gap-4">
+              <button
+                onClick={() => setCurrentPage((page) => page - 1)}
+                disabled={currentPage === 1}
+                className="border border-[#b99a55] px-4 py-3 text-[9px] font-bold uppercase tracking-[0.12em] text-[#dfc58e] transition hover:bg-[#b99a55] hover:text-[#251e15] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Previous
+              </button>
+
+              <span className="text-xs text-[#dfd0c4]">Page {currentPage}</span>
+
+              <button
+                onClick={() => setCurrentPage((page) => page + 1)}
+                disabled={!hasNextPage}
+                className="border border-[#b99a55] px-4 py-3 text-[9px] font-bold uppercase tracking-[0.12em] text-[#dfc58e] transition hover:bg-[#b99a55] hover:text-[#251e15] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Next
+              </button>
+            </div>
+          </>
+        ) : (
+          <p className="py-8 text-sm leading-[1.8] text-[#dfd0c4]">
+            The voices and blessings shared here will appear once they have been
+            approved.
+          </p>
+        )}
+
+        <span className="mt-8 block text-[8px] tracking-[0.2em] text-[#d9c69c]">
           YOUR VOICE IS PART OF THE STORY
         </span>
       </div>

@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Send } from "lucide-react";
 import { supabase } from "../../lib/supabase";
 
+const PAGE_SIZE = 2;
+
 export default function Wishes({ wish, setWish, submitDemo }) {
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -9,27 +11,39 @@ export default function Wishes({ wish, setWish, submitDemo }) {
 
   const [approvedWishes, setApprovedWishes] = useState([]);
   const [loadingWishes, setLoadingWishes] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [hasNextPage, setHasNextPage] = useState(false);
 
   useEffect(() => {
     const fetchApprovedWishes = async () => {
+      setLoadingWishes(true);
+
+      const from = (currentPage - 1) * PAGE_SIZE;
+      const to = from + PAGE_SIZE;
+
       const { data, error } = await supabase
         .from("wishes")
         .select("id, full_name, message, created_at")
         .eq("status", "approved")
         .order("created_at", { ascending: false })
-        .limit(12);
+        .range(from, to);
 
       if (error) {
         console.error("Could not load approved wishes:", error);
+        setApprovedWishes([]);
+        setHasNextPage(false);
       } else {
-        setApprovedWishes(data || []);
+        const wishes = data || [];
+
+        setApprovedWishes(wishes.slice(0, PAGE_SIZE));
+        setHasNextPage(wishes.length > PAGE_SIZE);
       }
 
       setLoadingWishes(false);
     };
 
     fetchApprovedWishes();
-  }, []);
+  }, [currentPage]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -137,22 +151,44 @@ export default function Wishes({ wish, setWish, submitDemo }) {
         {loadingWishes ? (
           <p className="text-sm text-[#8b8174]">Loading wishes...</p>
         ) : approvedWishes.length > 0 ? (
-          <div className="grid gap-5 text-left sm:grid-cols-2">
-            {approvedWishes.map((item) => (
-              <article
-                key={item.id}
-                className="border border-[#d2c19c] bg-[#fbf8f2] p-6"
-              >
-                <p className="text-sm leading-[1.9] text-[#776e61]">
-                  “{item.message}”
-                </p>
+          <>
+            <div className="grid gap-5 text-left sm:grid-cols-2">
+              {approvedWishes.map((item) => (
+                <article
+                  key={item.id}
+                  className="border border-[#d2c19c] bg-[#fbf8f2] p-6"
+                >
+                  <p className="text-sm leading-[1.9] text-[#776e61]">
+                    “{item.message}”
+                  </p>
 
-                <p className="mt-5 text-xs font-bold uppercase tracking-[0.12em] text-wine">
-                  {item.full_name}
-                </p>
-              </article>
-            ))}
-          </div>
+                  <p className="mt-5 text-xs font-bold uppercase tracking-[0.12em] text-wine">
+                    {item.full_name}
+                  </p>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-10 flex items-center justify-center gap-5">
+              <button
+                onClick={() => setCurrentPage((page) => page - 1)}
+                disabled={currentPage === 1}
+                className="border border-[#b99a55] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.12em] text-wine transition hover:bg-wine hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Previous
+              </button>
+
+              <span className="text-xs text-[#8b8174]">Page {currentPage}</span>
+
+              <button
+                onClick={() => setCurrentPage((page) => page + 1)}
+                disabled={!hasNextPage}
+                className="border border-[#b99a55] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.12em] text-wine transition hover:bg-wine hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Next
+              </button>
+            </div>
+          </>
         ) : (
           <p className="text-sm text-[#8b8174]">
             Your wishes will appear here once they have been approved.
